@@ -55,7 +55,7 @@ There's no currency converter. If you've already used the planner in your browse
 
 ## Transparency
 
-- Coded with AI: GPT and Claude.
+- Coded with AI: Claude.
 - The code was checked in an automated Chromium browser at desktop and phone widths. It hasn't been tested on every browser or device.
 - The planner has no accounts or tracking. Your numbers are stored only in your own browser.
 
