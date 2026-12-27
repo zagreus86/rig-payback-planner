@@ -1,11 +1,11 @@
-<!--This is GPT code man, got tired of manual coding-->
+<!--This is Claude code man, got tired of manual coding-->
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sim Racing Business Planner</title>
+<title>Rig Payback Planner</title>
 <script>
 /* Set the theme before the page paints, so it never flashes the wrong colors */
 (function(){
@@ -56,7 +56,7 @@
 body{margin:0;background:var(--bg);color:var(--text);
   font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
-.wrap{max-width:1040px;margin:auto;padding:20px 16px 40px}
+.wrap{max-width:1480px;margin:auto;padding:20px 16px 40px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 h1{font-size:21px;margin:0;letter-spacing:.04em;text-transform:uppercase;border-left:4px solid var(--accent2);padding-left:10px}
 header p{padding-left:14px}
@@ -76,7 +76,7 @@ p{margin:0;color:var(--muted);font-size:13px}
 
 .band{background:var(--band);color:var(--band-text);position:relative;z-index:5}
 .band::after{content:"";display:block;height:5px;background:linear-gradient(105deg,var(--accent) 62%,var(--accent2) 62%)}
-.band header{max-width:1040px;margin:auto;padding:18px 16px;flex-wrap:wrap}
+.band header{max-width:1480px;margin:auto;padding:18px 16px;flex-wrap:wrap}
 .band p{color:inherit;opacity:.8}
 .picker .dot{border:2px solid var(--band-text)}
 .controls{display:flex;align-items:center;gap:10px;margin-left:auto}
@@ -91,11 +91,15 @@ p{margin:0;color:var(--muted);font-size:13px}
 .menu button:hover{background:var(--soft);border-color:transparent}
 .menu button[aria-pressed="true"]{background:var(--tint)}
 
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+/* Desktop: three columns use the full width. Inputs | results | tools */
+.layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
 .col{display:grid;gap:16px;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-label.field{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font-size:13px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:0;margin-top:14px}
+/* Each field is label / box / hint on shared rows, so boxes line up across a row */
+label.field{display:grid;grid-row:span 3;grid-template-rows:subgrid;font-size:13px;color:var(--muted);padding-bottom:12px}
+.nm{align-self:end;padding-bottom:5px}
+.hint{margin-top:5px}
 .box{display:flex;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:0 10px}
 .box{transition:border-color .25s,box-shadow .25s}
 .box:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--tint)}
@@ -124,12 +128,41 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 10px}
 .scenarios button{display:flex;flex-direction:column;gap:2px;align-items:center;padding:12px 6px;overflow-wrap:anywhere}
 .scenarios button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.scenarios span{font-size:12px;font-weight:400}
+.scenarios span{font-size:13px;font-weight:700}
+.scenarios small{font-size:12px;font-weight:400;opacity:.85}
 .scenarios strong{font-size:16px}
 footer{margin-top:20px;text-align:center}
 
-@media(max-width:760px){.layout{grid-template-columns:1fr} .results{order:-1}}
+@media(max-width:1099px){
+  .layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col.c{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+/* Phone: one list, most important cards first */
+.mini{display:none}
+@media(max-width:760px){
+  .layout{display:flex;flex-direction:column}
+  .col{display:contents}
+  #s-hero{order:1}#s-day{order:2}#s-prices{order:3}#s-costs{order:4}#s-chart{order:5}
+  #s-break{order:6}#s-busy{order:7}#s-scen{order:8}#s-test{order:9}#s-up{order:10}#reset{order:11}
+  .mini{display:flex;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:4;margin:0 -16px 12px;padding:9px 16px;background:var(--band);color:var(--band-text);font-size:13px;border-bottom:3px solid var(--accent)}
+  .mini b{font-size:15px}
+}
+@media(max-width:520px){.chart text{font-size:19px}}
 @media(max-width:420px){.fields{grid-template-columns:1fr} .big{font-size:31px} h1{font-size:17px}}
+[hidden]{display:none!important}
+.sub{padding-left:14px;font-size:13px;color:var(--muted)}
+.sub b{font-weight:600}
+
+.chart svg{width:100%;height:auto;display:block;margin-top:12px}
+.chart .zero{stroke:var(--muted);stroke-dasharray:4 4;opacity:.7}
+.chart .tick{stroke:var(--line)}
+.chart .ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{fill:var(--card);stroke:var(--accent);stroke-width:3}
+.chart text{fill:var(--muted);font-size:13px}
+.chart text.lbl{fill:var(--text);font-weight:700}
+.tool .pair{margin-top:14px}
+.stat em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
+.hint{font-size:12px;color:var(--muted);line-height:1.35}
 .col>*{animation:rise .5s ease both}
 .col>:nth-child(2){animation-delay:.07s}.col>:nth-child(3){animation-delay:.14s}.col>:nth-child(4){animation-delay:.21s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
@@ -141,7 +174,7 @@ footer{margin-top:20px;text-align:center}
 <div class="band">
 <header>
   <div>
-    <h1>Sim Racing Business Planner</h1>
+    <h1>Rig Payback Planner</h1>
     <p>Will your rig pay for itself?</p>
   </div>
   <div class="controls">
@@ -165,101 +198,157 @@ footer{margin-top:20px;text-align:center}
 
 
 
+<div class="mini" id="mini" aria-live="polite"><span>Profit <b id="miniProfit"></b> /month</span><span>Payback <b id="miniPayback"></b></span></div>
+
 <main class="layout">
 
-<div class="col">
-  <section class="card">
+<div class="col a">
+  <section class="card" id="s-day">
     <h2>1. A typical day</h2>
-    <p>Average customers and what they book.</p>
+    <p>Averages for one open day.</p>
     <div class="fields">
-      <label class="field">Average visitors per day<div class="box"><input id="visitors" type="number" min="0" step="0.1" inputmode="decimal"></div></label>
-      <label class="field">Average 30-minute bookings per day<div class="box"><input id="book30" type="number" min="0" step="0.1" inputmode="decimal"></div></label>
-      <label class="field">Average 1-hour bookings per day<div class="box"><input id="book60" type="number" min="0" step="0.1" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">Average visitors per day</span><div class="box"><input id="visitors" type="number" min="0" step="0.1" inputmode="decimal"></div><span class="hint">People who come in, even if they don't book.</span></label>
+      <label class="field"><span class="nm">Average 30-minute bookings per day</span><div class="box"><input id="book30" type="number" min="0" step="0.1" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">Average 1-hour bookings per day</span><div class="box"><input id="book60" type="number" min="0" step="0.1" inputmode="decimal"></div><span class="hint">Counted separately from 30-minute bookings.</span></label>
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="s-prices">
     <h2>2. Prices and schedule</h2>
     <div class="fields">
-      <label class="field">30-minute price<div class="box"><span>₱</span><input id="price30" type="number" min="0" step="any" inputmode="decimal"></div></label>
-      <label class="field">1-hour price<div class="box"><span>₱</span><input id="price60" type="number" min="0" step="any" inputmode="decimal"></div></label>
-      <label class="field">Open hours per day<div class="box"><input id="hours" type="number" min="0" max="24" step="any" inputmode="decimal"><span>hrs</span></div></label>
-      <label class="field">Open days per month<div class="box"><input id="days" type="number" min="0" max="31" inputmode="numeric"><span>days</span></div></label>
+      <label class="field"><span class="nm">30-minute price</span><div class="box"><span>₱</span><input id="price30" type="number" min="0" step="any" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">1-hour price</span><div class="box"><span>₱</span><input id="price60" type="number" min="0" step="any" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">Open hours per day</span><div class="box"><input id="hours" type="number" min="0" max="24" step="any" inputmode="decimal"><span>hrs</span></div></label>
+      <label class="field"><span class="nm">Open days per month</span><div class="box"><input id="days" type="number" min="0" max="31" inputmode="numeric"><span>days</span></div></label>
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="s-costs">
     <h2>3. Costs</h2>
     <div class="fields">
-      <label class="field">Electricity per open day<div class="box"><span>₱</span><input id="electricity" type="number" min="0" step="any" inputmode="decimal"></div></label>
-      <label class="field">Other costs per month<div class="box"><span>₱</span><input id="expenses" type="number" min="0" step="any" inputmode="decimal"></div></label>
-      <label class="field">Total investment, incl. upgrades<div class="box"><span>₱</span><input id="investment" type="number" min="0" step="any" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">Electricity per open day</span><div class="box"><span>₱</span><input id="electricity" type="number" min="0" step="any" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">Internet per month</span><div class="box"><span>₱</span><input id="internet" type="number" min="0" step="any" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">Maintenance per month</span><div class="box"><span>₱</span><input id="maintenance" type="number" min="0" step="any" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">Other costs per month</span><div class="box"><span>₱</span><input id="expenses" type="number" min="0" step="any" inputmode="decimal"></div><span class="hint">Rent, supplies, anything else.</span></label>
+      <label class="field"><span class="nm">Total investment</span><div class="box"><span>₱</span><input id="investment" type="number" min="0" step="any" inputmode="decimal"></div><span class="hint">Everything you want to earn back, including upgrades.</span></label>
     </div>
   </section>
 
   <button id="reset" type="button">Reset everything to defaults</button>
 </div>
 
-<div class="col results">
-  <section class="card hero" aria-live="polite">
-    <p>Monthly net profit (before tax and owner pay)</p>
+<div class="col b">
+  <section class="card hero" id="s-hero" aria-live="polite">
+    <p>Monthly net profit</p>
     <div class="big" id="outProfit"></div>
     <p id="summary"></p>
+    <p style="font-size:12px;margin-top:4px">After electricity, internet, maintenance and other costs. Before tax and your own pay.</p>
     <div class="pair">
-      <div class="stat"><small>Investment paid back in</small><strong id="outPayback"></strong></div>
-      <div class="stat"><small>Bookings per day to break even</small><strong id="outBreakEven"></strong></div>
+      <div class="stat"><small>Investment paid back in</small><strong id="outPayback"></strong><em id="outPaybackHint"></em></div>
+      <div class="stat"><small>Bookings needed per day to cover monthly costs</small><strong id="outBreakEven"></strong><em id="outBreakHint"></em></div>
     </div>
   </section>
 
-  <section class="card">
-    <h2>Monthly breakdown</h2>
-    <div class="line"><span>Gross revenue</span><b id="outRevenue"></b></div>
-    <div class="line"><span>Expenses</span><b id="outExpenses"></b></div>
-    <div class="line"><span>Revenue per open day</span><b id="outDaily"></b></div>
-    <div class="line"><span>Visitors</span><b id="outVisitors"></b></div>
-    <div class="line"><span>30-minute slots sold</span><b id="outSessions"></b></div>
+  <section class="card chart" id="s-chart">
+    <h2>When does it pay back?</h2>
+    <p>Your total profit after the investment, month by month. Where the line crosses zero, you've earned it all back.</p>
+    <div id="chart" role="img"></div>
+    <p id="chartNote" style="margin-top:8px"></p>
   </section>
 
-  <section class="card">
+  <section class="card" id="s-break">
+    <h2>Monthly breakdown</h2>
+    <div class="line"><span>Revenue (what customers pay)</span><b id="outRevenue"></b></div>
+    <div class="line"><span>Costs</span><b id="outExpenses"></b></div>
+    <div class="line sub"><span>Electricity</span><b id="outPower"></b></div>
+    <div class="line sub"><span>Internet</span><b id="outInternet"></b></div>
+    <div class="line sub"><span>Maintenance</span><b id="outMaint"></b></div>
+    <div class="line sub"><span>Other</span><b id="outOther"></b></div>
+    <div class="line"><span>Revenue per open day</span><b id="outDaily"></b></div>
+    <div class="line"><span>Visitors per month</span><b id="outVisitors"></b></div>
+    <div class="line"><span>Rig hours sold per month</span><b id="outSessions"></b></div>
+  </section>
+</div>
+
+<div class="col c">
+  <section class="card" id="s-busy">
     <h2>How busy is your rig?</h2>
     <div class="meter"><i id="meter"></i></div>
     <p id="capacity"></p>
   </section>
 
-  <section class="card">
-    <h2>What if it's quieter or busier?</h2>
-    <p>Profit per month, keeping your booking mix. Tap one to preview it.</p>
+  <section class="card" id="s-scen">
+    <h2>What if you get more or fewer visitors?</h2>
+    <p>Monthly profit at 2, 5 or 8 visitors a day, keeping your booking mix. Tap one to preview the whole page.</p>
     <div class="scenarios" id="scenarios"></div>
     <p id="scenarioNote"></p>
+  </section>
+
+  <section class="card tool" id="s-test">
+    <h2>Price test</h2>
+    <p>Would new prices earn you more? Enter them and how many bookings you expect to gain or lose. Costs stay the same.</p>
+    <div class="fields">
+      <label class="field"><span class="nm">New 30-minute price</span><div class="box"><span>₱</span><input id="testPrice30" type="number" min="0" step="any" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">New 1-hour price</span><div class="box"><span>₱</span><input id="testPrice60" type="number" min="0" step="any" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">Expected change in bookings</span><div class="box"><input id="testChange" type="number" min="-100" step="any" inputmode="decimal"><span>%</span></div><span class="hint">−10 means 10% fewer bookings. 10 means 10% more.</span></label>
+    </div>
+    <div class="pair">
+      <div class="stat"><small>Monthly profit at new prices</small><strong id="outTestProfit"></strong></div>
+      <div class="stat"><small>Difference from today</small><strong id="outTestDiff"></strong></div>
+    </div>
+    <p id="testNote" style="margin-top:12px"></p>
+  </section>
+
+  <section class="card tool" id="s-up">
+    <h2>Upgrade check</h2>
+    <p>Will an upgrade earn back what it costs? Enter its price and how many more bookings you expect from it.</p>
+    <div class="fields">
+      <label class="field"><span class="nm">Upgrade cost</span><div class="box"><span>₱</span><input id="upCost" type="number" min="0" step="any" inputmode="decimal"></div></label>
+      <label class="field"><span class="nm">Extra bookings per day</span><div class="box"><input id="upBookings" type="number" min="0" step="0.1" inputmode="decimal"></div><span class="hint" id="upHint"></span></label>
+      <label class="field"><span class="nm">Extra running cost per month (optional)</span><div class="box"><span>₱</span><input id="upRunning" type="number" min="0" step="any" inputmode="decimal"></div><span class="hint">Added electricity or upkeep from the upgrade.</span></label>
+    </div>
+    <div class="pair">
+      <div class="stat"><small>Extra profit per month</small><strong id="outUpGain"></strong></div>
+      <div class="stat"><small>Time to pay back the upgrade</small><strong id="outUpPayback"></strong></div>
+    </div>
+    <p id="upNote" style="margin-top:12px"></p>
   </section>
 </div>
 
 </main>
 
 <footer>
-  <p>Estimates only, not financial advice. Net profit exludes taxes, financing and owner pay.<br>
-  Team colors are fan-inspired. Not affiliated with or endorsed by any team or brand.<br>
-  <p>© 2026 Orion John · Open source under the MIT License</p>
+  <p>Estimates only, not financial advice. 
+    Net profit exludes taxes, financing and owner pay.<br></p>
+  <p>Colour themes are fan-inspired. Not affiliated with or endorsed by any team or brand.
+  <br>© 2026 Orion John · Open source under the MIT License</p>
 </footer>
 </div>
 
 <script>
 const defaults = {
-  price30:80, price60:140, hours:8, days:25, 
-  electricity:55, expenses:300, investment:60000,
-  visitors:5, book30:4, book60:2
+  price30:80, price60:140, hours:8, days:25,
+  electricity:55, internet:0, maintenance:0, expenses:300, investment:60000,
+  visitors:5, book30:4, book60:2,
+  testPrice30:100, testPrice60:170, testChange:-10,
+  upCost:15000, upBookings:1, upRunning:0
 };
 const ids = Object.keys(defaults);
-const limits = { hours:24, days:31 };
+const ranges = { hours:[0,24], days:[0,31], testChange:[-100,500] };
 const mixIds = ["visitors","book30","book60"];
 const $ = id => document.getElementById(id);
 
 const round1 = n => Math.round(n * 10) / 10;
 const get = id => {
-  const n = Math.min(limits[id] ?? Infinity, Math.max(0, Number($(id).value) || 0));
+  const [lo, hi] = ranges[id] || [0, Infinity];
+  const n = Math.min(hi, Math.max(lo, Number($(id).value) || 0));
   return mixIds.includes(id) ? round1(n) : n; // daily averages keep one decimal
 };
 const num = (n, d = 1) => n.toLocaleString("en-PH", { maximumFractionDigits:d });
+const compact = v => {
+  const a = Math.abs(v);
+  return (v < 0 ? "−₱" : "₱") + (a >= 1e6 ? num(a / 1e6, 1) + "M" : a >= 1e3 ? num(a / 1e3, a >= 1e4 ? 0 : 1) + "k" : num(a, 0));
+};
 const money = n => (n < 0 ? "−₱" : "₱") + num(Math.abs(n), 2);
 
 /* Numbers glide to their new value */
@@ -300,12 +389,24 @@ function readBase(){
   mixIds.forEach(id => base[id] = get(id));
 }
 
-function project(b30, b60){
+/* One place does the math. Options let the price test change prices and bookings. */
+function project(b30, b60, o = {}){
   const days = get("days");
-  const daily = b30 * get("price30") + b60 * get("price60");
-  const revenue = daily * days;
-  const expenses = get("electricity") * days + get("expenses");
-  return { days, daily, revenue, expenses, profit: revenue - expenses };
+  const p30 = o.p30 ?? get("price30"), p60 = o.p60 ?? get("price60");
+  const grow = o.grow ?? 1;
+  const n30 = b30 * grow, n60 = b60 * grow;
+  const revenue = (n30 * p30 + n60 * p60) * days;
+  const power = get("electricity") * days, internet = get("internet"),
+        maint = get("maintenance"), other = get("expenses");
+  const expenses = power + internet + maint + other;
+  const bookings = n30 + n60;
+  return {
+    days, n30, n60, revenue, expenses, power, internet, maint, other,
+    daily: days > 0 ? revenue / days : 0,
+    profit: revenue - expenses,
+    rigHours: n30 * 0.5 + n60,
+    perBooking: bookings > 0 && days > 0 ? revenue / days / bookings : 0
+  };
 }
 
 function scaled(visitors){
@@ -317,9 +418,8 @@ function calculate(){
   const b30 = get("book30"), b60 = get("book60");
   const r = project(b30, b60);
   const investment = get("investment");
-  const rigHours = b30 * 0.5 + b60;
   const available = get("hours");
-  const use = available > 0 ? rigHours / available * 100 : (rigHours > 0 ? Infinity : 0);
+  const use = available > 0 ? r.rigHours / available * 100 : (r.rigHours > 0 ? Infinity : 0);
 
   roll("outProfit", r.profit);
   $("outProfit").style.color = r.profit >= 0 ? "#fff" : "#ff6b72";
@@ -329,31 +429,91 @@ function calculate(){
     r.profit < 0 ? "You're losing money at this level of demand." :
     "You're exactly breaking even.";
 
-  $("outPayback").textContent =
+  const payback =
     investment === 0 ? "Nothing to recover" :
     r.profit > 0 ? num(investment / r.profit) + " months" : "Never at this rate";
+  $("outPayback").textContent = payback;
+  $("outPaybackHint").textContent =
+    investment === 0 ? "" :
+    r.profit > 0 ? "At " + money(r.profit) + " profit a month." : "Profit is zero or negative.";
+  $("miniProfit").textContent = money(r.profit);
+  $("miniPayback").textContent = payback;
 
-  const perBooking = (b30 + b60) > 0 ? r.daily / (b30 + b60) : 0;
-  $("outBreakEven").textContent =
-    r.days > 0 && perBooking > 0 ? num(Math.ceil(r.expenses / r.days / perBooking * 10) / 10) : "N/A";
+  const bookings = r.n30 + r.n60;
+  const need = r.days > 0 && r.perBooking > 0 ? Math.ceil(r.expenses / r.days / r.perBooking * 10) / 10 : null;
+  $("outBreakEven").textContent = need === null ? "N/A" : num(need) + " a day";
+  $("outBreakHint").textContent =
+    need === null ? "Enter prices and bookings to see this." :
+    "You average " + num(bookings) + " a day, so you " +
+    (bookings >= need ? "cover" : "fall short of") + " your monthly costs. This doesn't include paying back the investment.";
 
   roll("outRevenue", r.revenue);
   roll("outExpenses", r.expenses);
+  $("outPower").textContent = money(r.power);
+  $("outInternet").textContent = money(r.internet);
+  $("outMaint").textContent = money(r.maint);
+  $("outOther").textContent = money(r.other);
   roll("outDaily", r.daily);
   $("outVisitors").textContent = num(get("visitors") * r.days);
-  $("outSessions").textContent = num((b30 + b60 * 2) * r.days);
+  $("outSessions").textContent = num(r.rigHours * r.days) + " hrs";
 
   $("meter").style.width = Math.min(100, use) + "%";
   $("meter").style.background = use > 100 ? "#d92d37" : use > 80 ? "var(--warn)" : "var(--accent)";
   $("capacity").textContent =
-    num(rigHours, 2) + " of " + num(available, 2) + " rig hours booked per day" +
+    num(r.rigHours, 2) + " of your " + num(available, 2) + " open hours are booked each day" +
     (Number.isFinite(use) ? " (" + num(use) + "%). " : ". ") +
-    (use > 100 ? "Open longer or lower your bookings." :
+    (use > 100 ? "That's more than the rig can fit. Open longer or lower your bookings." :
      use > 80 ? "Nearly full, so expect waiting at peak times." :
      "You have room for more customers.");
 
+  renderChart(r.profit, investment);
   renderScenarios(available);
+  renderTest(r, b30, b60, available);
+  renderUpgrade(r, available);
   save();
+}
+
+/* Cumulative profit after the investment, as a simple SVG line */
+function renderChart(profit, investment){
+  const W = 520, H = 250, L = 64, R = 20, T = 18, B = 40;
+  const pm = profit > 0 ? investment / profit : Infinity;
+  const maxM = profit > 0 && investment > 0 ? Math.min(36, Math.max(6, Math.ceil(pm * 1.4))) : 12;
+  const y0 = -investment, y1 = -investment + profit * maxM;
+  const lo = Math.min(y0, y1, 0), hi = Math.max(y0, y1, 0), span = (hi - lo) || 1;
+  const X = m => L + (W - L - R) * m / maxM;
+  const Y = v => T + (H - T - B) * (hi - v) / span;
+  const step = [1, 2, 3, 6, 12].find(k => maxM / k <= 8);
+
+  let g = "";
+  for (let m = 0; m <= maxM; m += step)
+    g += '<line class="tick" x1="' + X(m) + '" x2="' + X(m) + '" y1="' + (H - B) + '" y2="' + (H - B + 5) + '"/>' +
+         '<text x="' + X(m) + '" y="' + (H - B + 19) + '" text-anchor="middle">' + m + '</text>';
+  g += '<text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">months</text>';
+  g += '<line class="zero" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+
+  let last = -99;
+  [hi, 0, lo].forEach(v => {
+    const y = Y(v);
+    if (Math.abs(y - last) < 16) return;
+    last = y;
+    g += '<text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + compact(v) + '</text>';
+  });
+
+  g += '<line class="ln" x1="' + X(0) + '" y1="' + Y(y0) + '" x2="' + X(maxM) + '" y2="' + Y(y1) + '"/>';
+  if (Number.isFinite(pm) && investment > 0 && pm <= maxM) {
+    const right = X(pm) > W - 110;   // keep the label inside the chart
+    g += '<circle class="pt" cx="' + X(pm) + '" cy="' + Y(0) + '" r="6"/>' +
+         '<text class="lbl" x="' + (X(pm) + (right ? -2 : 10)) + '" y="' + (Y(0) + 24) + '" text-anchor="' + (right ? "end" : "start") + '">' + num(pm) + ' months</text>';
+  }
+
+  const note =
+    investment === 0 ? "There's no investment to pay back. The line shows your profit adding up." :
+    profit <= 0 ? "At this profit the investment never pays back, so the line keeps going down." :
+    pm > 36 ? "At this rate it takes " + num(pm) + " months to pay back. The chart stops at 36." :
+    "Paid back in about " + num(pm) + " months. After that, the line is profit you keep.";
+  $("chart").innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '">' + g + '</svg>';
+  $("chart").setAttribute("aria-label", note);
+  $("chartNote").textContent = note;
 }
 
 function renderScenarios(available){
@@ -372,11 +532,12 @@ function renderScenarios(available){
   [...box.children].forEach(b => {
     const v = Number(b.dataset.visitors);
     const s = scaled(v);
-    const full = s.b30 * 0.5 + s.b60 > available;
+    const pr = project(s.b30, s.b60);
+    const full = pr.rigHours > available;
     over = over || full;
     b.setAttribute("aria-pressed", preview === v);
-    b.innerHTML = "<span>" + b.dataset.name + " · " + v + "/day</span><strong>" +
-      (base.visitors > 0 ? money(Math.round(project(s.b30, s.b60).profit)) + (full ? " ⚠️" : "") : "N/A") +
+    b.innerHTML = "<span>" + b.dataset.name + "</span><small>" + v + " visitors/day</small><strong>" +
+      (base.visitors > 0 ? money(Math.round(pr.profit)) + (full ? " ⚠️" : "") : "N/A") +
       "</strong>";
     b.disabled = !(base.visitors > 0);
   });
@@ -384,6 +545,49 @@ function renderScenarios(available){
     !(base.visitors > 0) ? "Enter visitors per day to compare scenarios." :
     preview !== null ? "Previewing " + preview + " visitors. Tap it again to go back to your own numbers." :
     over ? "⚠️ means more bookings than your rig can fit." : "";
+}
+
+/* Price test: new prices and a guess at how bookings react */
+function renderTest(r, b30, b60, available){
+  const p30 = get("testPrice30"), p60 = get("testPrice60"), x = get("testChange") / 100;
+  const t = project(b30, b60, { p30, p60, grow: 1 + x });
+  const same = project(b30, b60, { p30, p60 });       // new prices, same bookings
+  const diff = t.profit - r.profit;
+
+  $("outTestProfit").textContent = money(t.profit);
+  const d = $("outTestDiff");
+  d.textContent = (diff >= 0 ? "▲ +" : "▼ ") + money(diff);
+  d.style.color = diff < 0 ? "#d92d37" : "";
+
+  let msg;
+  if (r.revenue <= 0 || same.revenue <= 0) msg = "Enter your bookings and prices to test a price change.";
+  else {
+    const need = r.revenue / same.revenue - 1;   // costs don't change, so equal revenue = equal profit
+    msg = Math.abs(need) < 0.0005 ? "These prices bring in the same revenue as today." :
+      need < 0 ? "At these prices you can lose up to " + num(-need * 100) + "% of your bookings and still match today's profit." :
+                 "At these prices you'd need " + num(need * 100) + "% more bookings just to match today's profit.";
+  }
+  if (t.rigHours > available) msg += " ⚠️ That many bookings won't fit in your open hours.";
+  $("testNote").textContent = msg;
+}
+
+/* Upgrade check: extra bookings are sold at your current average booking price */
+function renderUpgrade(r, available){
+  const cost = get("upCost"), extra = get("upBookings"), running = get("upRunning");
+  const price = r.perBooking || get("price30");
+  const gain = extra * price * r.days - running;
+  const bookings = r.n30 + r.n60;
+  const hoursEach = bookings > 0 ? r.rigHours / bookings : 0.5;
+
+  $("upHint").textContent = "1 means one more paid booking on every open day, worth about " + money(price) + " each (your average).";
+  $("outUpGain").textContent = money(gain);
+  $("outUpPayback").textContent =
+    cost === 0 ? "Nothing to recover" :
+    gain > 0 ? num(cost / gain) + " months" : "Never at this rate";
+
+  let msg = "Monthly profit would go from " + money(r.profit) + " to " + money(r.profit + gain) + ".";
+  if (r.rigHours + extra * hoursEach > available) msg += " ⚠️ That many bookings won't fit in your open hours.";
+  $("upNote").textContent = msg;
 }
 
 function applyScenario(visitors){
