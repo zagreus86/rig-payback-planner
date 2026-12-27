@@ -1,8 +1,8 @@
-# Sim Racing Business Planner
+# Rig Payback Planner
 
 A simple, browser-based planning tool for a small, single-rig sim racing business. AI coded (I'm lazy, man).
 
-**[Open the planner](https://zagreus86.github.io/sim-racing-business-planner/)**
+**[Open the planner](https://zagreus86.github.io/rig-payback-planner/)**
 
 ## Why use it?
 
@@ -17,43 +17,45 @@ Then compare the estimates with your actual bookings and adjust.
 
 ## Features
 
-- **Simple layout** that's easy to read on desktop and phone
 - **Summary card** with monthly net profit, payback period and daily bookings needed to break even
+- **Payback chart** showing when your investment is earned back
+- **Price test:** try new prices and a guess at how bookings change, and see if profit goes up or down
+- **Upgrade check:** see how long an upgrade takes to pay for itself
+- **Itemized costs:** electricity, internet, maintenance and other
 - **Rig usage bar** that warns when bookings exceed your open hours
-- **Scenario previews** (Quiet, Normal, Busy) that update the whole page and keep your booking mix
-- **Light and dark modes**
-- **Motorsport-inspired themes**, plus a shuffle option
-- **Smoother transitions and animations**, reduced if your device asks for less motion
+- **Scenario previews** (Quiet, Normal, Busy) that update the whole page
+- **Full-width desktop layout** and a phone layout that puts the most important cards first
+- **Light and dark modes** and motorsport-inspired color themes
 - **Saved settings** in your browser, with a reset button
 
 ## Usage
 
 1. Open the planner using the link above. No installation needed.
 2. Enter your daily bookings, prices, schedule and costs.
-3. Review the estimates, then try the scenarios.
+3. Review the estimates, then try the scenarios, price test and upgrade check.
 
 Use a recent version of your browser so the themes display properly.
 
 ## Currency
 
-The planner uses Philippine pesos (₱) by default since I'm a Philippine man. To use another currency, edit `index.html`:
+The planner uses Philippine pesos (₱) by default. To use another currency, edit `index.html`:
 
 1. Find and replace every `₱` with your currency symbol.
 2. Update the prices and costs in the `defaults` list to fit your currency.
-3. Optional: replace `en-PH` with your locale (for example, `ja-JP`) to change number formatting.
+3. Optional: replace `en-PH` with your locale (for example, `en-US`) to change number formatting.
 
 There's no currency converter. If you've already used the planner in your browser, click **Reset everything to defaults** to load your new values.
 
 ## How it calculates
 
 - **Gross revenue** = (30-minute bookings × price + 1-hour bookings × price) × open days
-- **Expenses** = daily electricity × open days + other monthly costs
+- **Expenses** = daily electricity × open days + internet + maintenance + other monthly costs
 - **Net profit** = gross revenue − expenses
 - **Payback period** = total investment ÷ monthly net profit
 
 ## Transparency
 
-- Coded with AI: GPT and Claude and assisted by me.
+- Coded with AI: GPT and Claude.
 - The code was checked in an automated Chromium browser at desktop and phone widths. It hasn't been tested on every browser or device.
 - The planner has no accounts or tracking. Your numbers are stored only in your own browser.
 
